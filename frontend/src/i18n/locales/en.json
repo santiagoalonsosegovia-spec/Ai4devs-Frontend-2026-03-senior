@@ -1,0 +1,37 @@
+{
+  "kanban": {
+    "backButton": "Back to positions list",
+    "skipLink": "Skip to main content",
+    "candidatesBadge": "Candidates",
+    "candidatesTotalLabel": "Total candidates: {{count}}",
+    "column": {
+      "ariaLabel_one": "Stage: {{name}}, {{count}} candidate",
+      "ariaLabel_other": "Stage: {{name}}, {{count}} candidates",
+      "empty": "No candidates in this stage"
+    },
+    "card": {
+      "scoreLabel": "Score: {{score}} out of 5",
+      "noScore": "No score",
+      "ariaLabel": "{{name}}, score {{score}} out of 5, current stage {{stage}}",
+      "ariaLabelNoScore": "{{name}}, no score, current stage {{stage}}",
+      "moveToStage": "Move to stage",
+      "changeStageLabel": "Change stage for {{name}}"
+    },
+    "loading": {
+      "ariaLabel": "Loading candidates board"
+    },
+    "error": {
+      "retry": "Retry",
+      "loadFailed": "Unknown error loading the position",
+      "updateStage": "Could not move the candidate. Check your connection and try again.",
+      "unauthorized": "Your session has expired. Please sign in again.",
+      "forbidden": "You do not have permission to view this position.",
+      "notFound": "The requested position does not exist.",
+      "rateLimit": "Too many requests. Please wait a moment and try again.",
+      "server": "Internal server error. Please try again later."
+    },
+    "announcement": {
+      "moved": "{{name}} moved to {{stage}}"
+    }
+  }
+}

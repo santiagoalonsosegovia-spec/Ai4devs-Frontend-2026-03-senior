@@ -1,0 +1,15 @@
+/*
+ * Security headers for production deployment on Netlify and Cloudflare Pages.
+ * For Vercel, use vercel.json headers array with the same values.
+ * For nginx/Apache, configure equivalent directives at the server level.
+ *
+ * Replace YOUR_API_HOST with the actual production API domain.
+ */
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://YOUR_API_HOST; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';
+*/

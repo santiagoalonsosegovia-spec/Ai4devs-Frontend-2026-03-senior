@@ -1,0 +1,183 @@
+/* ─── KanbanBoard responsive styles ───────────────────────────────────────────
+   Breakpoints:
+     Desktop  > 1024px  — columns horizontal, scroll if many
+     Tablet   768–1024  — same horizontal layout, narrower columns
+     Mobile   < 768px   — columns stacked vertically, no horizontal scroll
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Outer wrapper ────────────────────────────────────────────────────────── */
+.kanban-wrapper {
+  font-family: Inter, system-ui, sans-serif;
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── Header row ───────────────────────────────────────────────────────────── */
+.kanban-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+}
+
+/* Position title — ellipsis on overflow, tooltip via title attr */
+.kanban-header__title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  flex: 1;
+  min-width: 0;           /* allow flex item to shrink below content size */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Back button — min 32 × 32 desktop, grows to 44 × 44 on mobile */
+.kanban-back-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Candidates count badge */
+.kanban-header__badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 4px 12px;
+  flex-shrink: 0;
+}
+
+/* ── Board scroll container ───────────────────────────────────────────────── */
+.kanban-board {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  /* Smooth momentum scroll on iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Columns flex container ───────────────────────────────────────────────── */
+.kanban-columns {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  min-width: max-content;
+}
+
+/* ── Individual column ────────────────────────────────────────────────────── */
+.kanban-column {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+/* ── Stage-change select (accessible alternative to DnD) ─────────────────── */
+.kanban-stage-select {
+  font-size: 11px;
+  padding: 3px 6px;
+}
+
+/* ── Focus rings via CSS (replaces JS onFocus/onBlur handlers) ────────────── */
+.kanban-stage-select:focus-visible {
+  box-shadow: 0 0 0 2px #185FA5;
+  outline: none;
+}
+
+.kanban-retry-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid #A32D2D;
+  background: transparent;
+  color: #A32D2D;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.kanban-retry-btn:focus-visible {
+  box-shadow: 0 0 0 2px #185FA5;
+  outline: none;
+}
+
+/* ── WCAG C-1: Skip navigation link ──────────────────────────────────────── */
+/* Visually hidden by default; becomes visible when focused via keyboard Tab. */
+.kanban-skip-link {
+  position: absolute;
+  top: -9999px;
+  left: 8px;
+  z-index: 9999;
+  padding: 6px 12px;
+  background: #2C2C2A;
+  color: #FFFFFF;
+  font-size: 13px;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kanban-skip-link:focus {
+  top: 8px;
+}
+
+
+/* ── TABLET: 768 – 1024px ─────────────────────────────────────────────────── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .kanban-wrapper {
+    padding: 16px;
+  }
+
+  .kanban-column {
+    width: 200px;
+  }
+}
+
+/* ── MOBILE: < 768px ──────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .kanban-wrapper {
+    padding: 12px;
+    max-width: 100%;
+  }
+
+  /* Header: tighter gap; title can wrap if very long */
+  .kanban-header {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .kanban-header__title {
+    font-size: 15px;
+    /* Allow wrapping for very long titles rather than truncating on small screens */
+    white-space: normal;
+  }
+
+  /* Larger touch target for back button (WCAG AA: 44 × 44 px) */
+  .kanban-back-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+
+  /* Stack columns vertically — no horizontal scroll on mobile */
+  .kanban-board {
+    overflow-x: visible;
+  }
+
+  .kanban-columns {
+    flex-direction: column;
+    min-width: unset;
+  }
+
+  /* Full-width columns */
+  .kanban-column {
+    width: 100%;
+  }
+
+  /* Stage select: 44 px min-height for touch (WCAG AA) */
+  .kanban-stage-select {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+}

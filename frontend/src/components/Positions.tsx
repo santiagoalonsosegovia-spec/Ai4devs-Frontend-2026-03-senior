@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, Container, Row, Col, Form, Button } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
 type Position = {
     title: string;
@@ -15,36 +16,61 @@ const mockPositions: Position[] = [
 ];
 
 const Positions: React.FC = () => {
+    const navigate = useNavigate();
+    const [searchTitle, setSearchTitle] = useState('');
+    const [searchDate, setSearchDate] = useState('');
+    const [filterStatus, setFilterStatus] = useState('');
+    const [filterPosition, setFilterPosition] = useState('');
+
+    const filtered = mockPositions.filter((p) => {
+        const matchTitle = searchTitle === '' || p.title.toLowerCase().includes(searchTitle.toLowerCase());
+        const matchDate = searchDate === '' || p.deadline === searchDate;
+        const matchStatus = filterStatus === '' || p.status === filterStatus;
+        const matchPosition = filterPosition === '' || p.title === filterPosition;
+        return matchTitle && matchDate && matchStatus && matchPosition;
+    });
+
     return (
         <Container className="mt-5">
             <h2 className="text-center mb-4">Posiciones</h2>
             <Row className="mb-4">
                 <Col md={3}>
-                    <Form.Control type="text" placeholder="Buscar por título" />
+                    <Form.Control
+                        type="text"
+                        placeholder="Buscar por título"
+                        value={searchTitle}
+                        onChange={(e) => setSearchTitle(e.target.value)}
+                    />
                 </Col>
                 <Col md={3}>
-                    <Form.Control type="date" placeholder="Buscar por fecha" />
+                    <Form.Control
+                        type="date"
+                        value={searchDate}
+                        onChange={(e) => setSearchDate(e.target.value)}
+                    />
                 </Col>
                 <Col md={3}>
-                    <Form.Control as="select">
-                        <option value="">Estado</option>
-                        <option value="open">Abierto</option>
-                        <option value="filled">Contratado</option>
-                        <option value="closed">Cerrado</option>
-                        <option value="draft">Borrador</option>
-                    </Form.Control>
+                    <Form.Select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+                        <option value="">Todos los estados</option>
+                        <option value="Abierto">Abierto</option>
+                        <option value="Contratado">Contratado</option>
+                        <option value="Cerrado">Cerrado</option>
+                        <option value="Borrador">Borrador</option>
+                    </Form.Select>
                 </Col>
                 <Col md={3}>
-                    <Form.Control as="select">
-                        <option value="">Manager</option>
-                        <option value="john_doe">John Doe</option>
-                        <option value="jane_smith">Jane Smith</option>
-                        <option value="alex_jones">Alex Jones</option>
-                    </Form.Control>
+                    <Form.Select value={filterPosition} onChange={(e) => setFilterPosition(e.target.value)}>
+                        <option value="">Todas las posiciones</option>
+                        {mockPositions.map((p) => (
+                            <option key={p.title} value={p.title}>{p.title}</option>
+                        ))}
+                    </Form.Select>
                 </Col>
             </Row>
             <Row>
-                {mockPositions.map((position, index) => (
+                {filtered.map((position, index) => {
+                    const realIndex = mockPositions.indexOf(position);
+                    return (
                     <Col md={4} key={index} className="mb-4">
                         <Card className="shadow-sm">
                             <Card.Body>
@@ -57,13 +83,14 @@ const Positions: React.FC = () => {
                                     {position.status}
                                 </span>
                                 <div className="d-flex justify-content-between mt-3">
-                                    <Button variant="primary">Ver proceso</Button>
+                                    <Button variant="primary" onClick={() => navigate(`/positions/${realIndex + 1}`)}>Ver proceso</Button>
                                     <Button variant="secondary">Editar</Button>
                                 </div>
                             </Card.Body>
                         </Card>
                     </Col>
-                ))}
+                    );
+                })}
             </Row>
         </Container>
     );

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, InputGroup, FormControl, Spinner } from 'react-bootstrap';
 
 const FileUploader = ({ onChange, onUpload }) => {
+  const BASE_URL = process.env.REACT_APP_API_BASE_URL ?? 'http://localhost:3010';
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState('');
   const [fileData, setFileData] = useState(null);
@@ -20,7 +21,7 @@ const FileUploader = ({ onChange, onUpload }) => {
       formData.append('file', file);
 
       try {
-        const res = await fetch('http://localhost:3010/upload', {
+        const res = await fetch(`${BASE_URL}/upload`, {
           method: 'POST',
           body: formData,
         });

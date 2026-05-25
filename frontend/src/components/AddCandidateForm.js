@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Form, Button, Alert, InputGroup, FormControl, Card, Container, Row, Col } from 'react-bootstrap';
+import { Form, Button, Alert, FormControl, Card, Container, Row, Col } from 'react-bootstrap';
 import { Trash } from 'react-bootstrap-icons';
 import FileUploader from './FileUploader';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
 const AddCandidateForm = () => {
+    const BASE_URL = process.env.REACT_APP_API_BASE_URL ?? 'http://localhost:3010';
     const [candidate, setCandidate] = useState({
         firstName: '',
         lastName: '',
@@ -73,7 +74,7 @@ const AddCandidateForm = () => {
                 endDate: experience.endDate ? experience.endDate.toISOString().slice(0, 10) : ''
             }));
 
-            const res = await fetch('http://localhost:3010/candidates', {
+            const res = await fetch(`${BASE_URL}/candidates`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

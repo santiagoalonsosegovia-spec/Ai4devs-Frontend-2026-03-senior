@@ -1,0 +1,37 @@
+{
+  "kanban": {
+    "backButton": "Volver a la lista de posiciones",
+    "skipLink": "Saltar al contenido principal",
+    "candidatesBadge": "Candidatos",
+    "candidatesTotalLabel": "Total de candidatos: {{count}}",
+    "column": {
+      "ariaLabel_one": "Fase: {{name}}, {{count}} candidato",
+      "ariaLabel_other": "Fase: {{name}}, {{count}} candidatos",
+      "empty": "Sin candidatos en esta fase"
+    },
+    "card": {
+      "scoreLabel": "Puntuación: {{score}} de 5",
+      "noScore": "Sin puntuación",
+      "ariaLabel": "{{name}}, puntuación {{score}} de 5, etapa actual {{stage}}",
+      "ariaLabelNoScore": "{{name}}, sin puntuación, etapa actual {{stage}}",
+      "moveToStage": "Mover a fase",
+      "changeStageLabel": "Cambiar fase de {{name}}"
+    },
+    "loading": {
+      "ariaLabel": "Cargando tablero de candidatos"
+    },
+    "error": {
+      "retry": "Reintentar",
+      "loadFailed": "Error desconocido al cargar la posición",
+      "updateStage": "No se pudo mover al candidato. Comprueba la conexión e inténtalo de nuevo.",
+      "unauthorized": "Tu sesión ha caducado. Por favor, inicia sesión de nuevo.",
+      "forbidden": "No tienes permisos para ver esta posición.",
+      "notFound": "La posición solicitada no existe.",
+      "rateLimit": "Demasiadas peticiones. Espera un momento e inténtalo de nuevo.",
+      "server": "Error interno del servidor. Inténtalo de nuevo más tarde."
+    },
+    "announcement": {
+      "moved": "{{name}} movido a {{stage}}"
+    }
+  }
+}
